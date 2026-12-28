@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.webp" alt="A chrome broom sweeping a measuring arrow" width="200">
+</p>
+
 <h1 align="center">Tidy Dimensions</h1>
 
 <p align="center"><strong>One click puts every sketch dimension in order</strong></p>
