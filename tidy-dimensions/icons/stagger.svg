@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Stagger</title>
+  <path d="M12.67 5.33L27.33 5.33A2 2 0 0 1 29.33 7.33L29.33 11.33A2 2 0 0 1 27.33 13.33L12.67 13.33A2 2 0 0 1 10.67 11.33L10.67 7.33A2 2 0 0 1 12.67 5.33Z" fill="currentColor"/>
+  <path d="M21 22.67L43 22.67" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M11 22.67L21 28.67L21 16.67ZM53 22.67L43 16.67L43 28.67Z" fill="#236ead"/>
+  <path d="M36.67 34.67L51.33 34.67A2 2 0 0 1 53.33 36.67L53.33 40.67A2 2 0 0 1 51.33 42.67L36.67 42.67A2 2 0 0 1 34.67 40.67L34.67 36.67A2 2 0 0 1 36.67 34.67Z" fill="currentColor"/>
+  <path d="M13 52L51 52" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M3 52L13 58L13 46ZM61 52L51 46L51 58Z" fill="#236ead"/>
+</svg>

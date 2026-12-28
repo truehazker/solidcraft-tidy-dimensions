@@ -1,0 +1,8 @@
+{
+  "entry": "stagger",
+  "params": {},
+  "expect": {
+    "error": "unsupported",
+    "message": "Open a sketch first"
+  }
+}

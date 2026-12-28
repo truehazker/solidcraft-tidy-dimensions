@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Building Plan</title>
+  <path d="M5.13 21.33L42.67 21.33L42.67 58.87L5.13 58.87ZM24 21.33L24 34M24 46L24 58.87" fill="none" stroke="currentColor" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M13 8L35 8" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linecap="round"/>
+  <path d="M3 8L13 14L13 2ZM45 8L35 2L35 14Z" fill="#236ead"/>
+  <path d="M56 29.33L56 51" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linecap="round"/>
+  <path d="M56 19.33L50 29.33L62 29.33ZM56 61L62 51L50 51Z" fill="#236ead"/>
+</svg>

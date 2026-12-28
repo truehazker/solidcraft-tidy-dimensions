@@ -1,0 +1,99 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions: {}
+
+# Two releases at once could publish half of each.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Check the tag
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # The whole history: the tag is looked for on the main branch.
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The checkout may write the tag as the commit it names, annotated or
+      # not, so the tag's own object is fetched before its kind is read.
+      - name: Check the tag is an annotated version tag
+        run: |
+          if ! printf '%s\n' "$GITHUB_REF_NAME" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$'; then
+            echo "::error::The tag $GITHUB_REF_NAME is neither vX.Y.Z nor vX.Y.Z-rc.N"
+            exit 1
+          fi
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          kind="$(git cat-file -t "refs/tags/$GITHUB_REF_NAME")"
+          if [ "$kind" != tag ]; then
+            echo "::error::The tag $GITHUB_REF_NAME is lightweight, a release tag is annotated"
+            exit 1
+          fi
+
+      - name: Check the tag is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Check the tag is the version in every manifest
+        run: |
+          check() {
+            if [ "v$2" != "$GITHUB_REF_NAME" ]; then
+              echo "::error file=$1::The version is $2, the tag is $GITHUB_REF_NAME"
+              exit 1
+            fi
+          }
+          check Cargo.toml "$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)"
+          for manifest in tidy-dimensions/plugin.json solidcraft-workshop.json; do
+            check "$manifest" "$(jq -r .version "$manifest")"
+          done
+
+  check:
+    name: Check
+    needs: tag
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Attach the zip to the release
+    needs: check
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Fetch the zip
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plugin
+
+      # The release is written by whoever pushed the tag. It is made here only
+      # if it is still missing.
+      - name: Attach
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum tidy-dimensions.zip
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" tidy-dimensions.zip --clobber
+            exit 0
+          fi
+          case "$GITHUB_REF_NAME" in
+            *-rc.*) set -- --prerelease ;;
+            *) set -- ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" tidy-dimensions.zip --verify-tag --generate-notes "$@"

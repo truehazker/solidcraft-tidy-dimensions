@@ -1,0 +1,1 @@
+{"entry": "tidy", "params": {}, "expect": {"error": "unsupported", "message": "Open a sketch first"}}

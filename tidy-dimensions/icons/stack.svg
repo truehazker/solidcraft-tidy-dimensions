@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Stack</title>
+  <path d="M24.67 5.33L39.33 5.33A2 2 0 0 1 41.33 7.33L41.33 11.33A2 2 0 0 1 39.33 13.33L24.67 13.33A2 2 0 0 1 22.67 11.33L22.67 7.33A2 2 0 0 1 24.67 5.33Z" fill="currentColor"/>
+  <path d="M21 22.67L43 22.67" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M11 22.67L21 28.67L21 16.67ZM53 22.67L43 16.67L43 28.67Z" fill="#236ead"/>
+  <path d="M24.67 34.67L39.33 34.67A2 2 0 0 1 41.33 36.67L41.33 40.67A2 2 0 0 1 39.33 42.67L24.67 42.67A2 2 0 0 1 22.67 40.67L22.67 36.67A2 2 0 0 1 24.67 34.67Z" fill="currentColor"/>
+  <path d="M13 52L51 52" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M3 52L13 58L13 46ZM61 52L51 46L51 58Z" fill="#236ead"/>
+</svg>

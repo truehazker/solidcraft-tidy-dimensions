@@ -1,0 +1,8 @@
+{
+  "entry": "building-plan",
+  "params": {},
+  "expect": {
+    "error": "unsupported",
+    "message": "Open a sketch first"
+  }
+}

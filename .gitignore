@@ -1,0 +1,11 @@
+target/
+*.wasm
+*.zip
+.DS_Store
+.claude/
+.serena/
+
+# Kept on the author's machine only.
+/art/work/
+/discord/
+/report/

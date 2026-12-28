@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Line up horizontally</title>
+  <path d="M5.33 10L5.33 54M32 10L32 54M58.67 10L58.67 54" fill="none" stroke="currentColor" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M16.63 32L20.7 32" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8.63 32L16.63 37.33L16.63 26.67ZM28.7 32L20.7 26.67L20.7 37.33Z" fill="#236ead"/>
+  <path d="M43.3 32L47.37 32" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M35.3 32L43.3 37.33L43.3 26.67ZM55.37 32L47.37 26.67L47.37 37.33Z" fill="#236ead"/>
+</svg>

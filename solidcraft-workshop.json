@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "tidy-dimensions",
+  "name": "Tidy Dimensions",
+  "kind": "plugin",
+  "version": "0.3.2",
+  "licence": "MIT",
+  "min_app_version": "0.74.0",
+  "summary": "Arranges the dimensions of a sketch in even rows and columns, so you can read them.",
+  "category": "productivity",
+  "tags": [
+    "sketch",
+    "dimensions",
+    "layout",
+    "tidy"
+  ],
+  "permissions": [
+    "commands:sketch",
+    "commands:selection"
+  ],
+  "files": [
+    {
+      "asset": "tidy-dimensions.zip",
+      "role": "package"
+    },
+    {
+      "path": "assets/cover.png",
+      "role": "image"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "tidy-dimensions",
+  "name": "Tidy Dimensions",
+  "version": "0.3.2",
+  "description": "Arranges a sketch's sizes in even rows and columns. Only the labels move, never the shape.",
+  "min_host_version": "0.74.0",
+  "updates": {
+    "github": "truehazker/solidcraft-tidy-dimensions"
+  },
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "tidy-dimensions.wasm",
+    "commands": [
+      "selection.get",
+      "sketch.inspect",
+      "sketch.dimension_text"
+    ],
+    "entries": [
+      {
+        "name": "tidy",
+        "title": "Tidy",
+        "description": "Puts the selected sizes in even rows and columns around the shape, where their lines cross it least, or all of them when fewer than two are selected.",
+        "effect": "edit",
+        "model_group": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-dialog": false,
+          "x-solidcraft-icon": "icons/tidy.svg"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Sketch",
+            "label": "Tidy"
+          }
+        ]
+      },
+      {
+        "name": "stack",
+        "title": "Stack",
+        "description": "Puts the selected sizes in even rows on one side of the shape, the shortest nearest, or all of them when fewer than two are selected.",
+        "effect": "edit",
+        "model_group": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-dialog": false,
+          "x-solidcraft-icon": "icons/stack.svg"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Sketch",
+            "label": "Stack"
+          }
+        ]
+      },
+      {
+        "name": "line-up-horizontally",
+        "title": "Line Up Horizontally",
+        "description": "Puts the selected horizontal sizes on one level line, or all of them when fewer than two are selected.",
+        "effect": "edit",
+        "model_group": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-dialog": false,
+          "x-solidcraft-icon": "icons/line-up-horizontal.svg"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Sketch",
+            "label": "Line Up Horizontally"
+          }
+        ]
+      },
+      {
+        "name": "line-up-vertically",
+        "title": "Line Up Vertically",
+        "description": "Puts the selected vertical sizes on one upright line, or all of them when fewer than two are selected.",
+        "effect": "edit",
+        "model_group": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-dialog": false,
+          "x-solidcraft-icon": "icons/line-up-vertical.svg"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Sketch",
+            "label": "Line Up Vertically"
+          }
+        ]
+      },
+      {
+        "name": "stagger",
+        "title": "Stagger",
+        "description": "Stacks the selected sizes and moves neighbouring numbers apart, or all of them when fewer than two are selected.",
+        "effect": "edit",
+        "model_group": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-dialog": false,
+          "x-solidcraft-icon": "icons/stagger.svg"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Sketch",
+            "label": "Stagger"
+          }
+        ]
+      },
+      {
+        "name": "building-plan",
+        "title": "Building Plan",
+        "description": "Arranges the selected sizes as on a floor plan, or all of them when fewer than two are selected: rows above and to the right, each overall size outermost, and rooms measured inside.",
+        "effect": "edit",
+        "model_group": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-dialog": false,
+          "x-solidcraft-icon": "icons/building-plan.svg"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Sketch",
+            "label": "Building Plan"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 2000000000,
+      "memory_mib": 32,
+      "deadline_ms": 10000
+    }
+  }
+}
